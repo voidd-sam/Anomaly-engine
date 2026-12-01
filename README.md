@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="asset/anomaly-engine-logo.png" alt="anomaly-engine-banner" width="300">
+<img src="asset/anomaly-engine-logo.png" alt="anomaly-engine-banner" width="130">
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Kafka](https://img.shields.io/badge/Kafka-KRaft_mode-231F20?logo=apachekafka&logoColor=white)
@@ -41,12 +41,12 @@ Fraud detection systems usually fail on one of three axes: they are too slow,
 they need labeled data that nobody has, or they detect without explaining. This
 engine is built to fail on none of them.
 
-| Approach | Detection speed | Training data | Triage |
-| --- | --- | --- | --- |
-| Batch analytics | Next day, at best | Historical warehouse | An analyst reads yesterday's alert list |
-| Rules engine | Real time | Hand-written thresholds, constantly rotting | Fires on anything matching the rule, true or false |
-| Supervised ML | Near real time | Labeled fraud examples — scarce, and stale the moment attackers adapt | A score with no story behind it |
-| **This engine** | Milliseconds after the event | None — unsupervised, learns "normal" from the live stream | An LLM agent investigates each flag and returns a structured report |
+| Approach        | Detection speed              | Training data                                                         | Triage                                                              |
+| --------------- | ---------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Batch analytics | Next day, at best            | Historical warehouse                                                  | An analyst reads yesterday's alert list                             |
+| Rules engine    | Real time                    | Hand-written thresholds, constantly rotting                           | Fires on anything matching the rule, true or false                  |
+| Supervised ML   | Near real time               | Labeled fraud examples — scarce, and stale the moment attackers adapt | A score with no story behind it                                     |
+| **This engine** | Milliseconds after the event | None — unsupervised, learns "normal" from the live stream             | An LLM agent investigates each flag and returns a structured report |
 
 By the time a batch job has run, the fraudulent session is already over.
 Detection only matters if it happens while the event is still happening — and
@@ -56,13 +56,13 @@ investigator that explains what it found.
 
 ## Key Features
 
-| Feature | What it does |
-| --- | --- |
-| Real-time streaming | Simulates 1,000+ live user events per second using Apache Kafka (KRaft mode) |
-| Unsupervised ML detection | Uses scikit-learn's Isolation Forest to profile user behavior and assign real-time anomaly scores without labeled data |
+| Feature                    | What it does                                                                                                                                                                                         |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Real-time streaming        | Simulates 1,000+ live user events per second using Apache Kafka (KRaft mode)                                                                                                                         |
+| Unsupervised ML detection  | Uses scikit-learn's Isolation Forest to profile user behavior and assign real-time anomaly scores without labeled data                                                                               |
 | Autonomous AI investigator | When an anomaly is flagged, an LLM agent (Groq / Llama 3.1) is triggered. It analyzes the payload, determines the threat level (Bot vs. Slow Human), and generates a structured JSON forensic report |
-| Live SOC dashboard | A dark-themed, WebSocket-powered FastAPI frontend where AI forensic reports pop up in real time |
-| Fully containerized | The entire stack (Kafka, ML model, AI agent, API) spins up with a single `docker-compose up` command |
+| Live SOC dashboard         | A dark-themed, WebSocket-powered FastAPI frontend where AI forensic reports pop up in real time                                                                                                      |
+| Fully containerized        | The entire stack (Kafka, ML model, AI agent, API) spins up with a single `docker-compose up` command                                                                                                 |
 
 ## Quick Start
 
@@ -132,10 +132,10 @@ flowchart TD
 
 The detector reasons over a deliberately small behavioral feature space:
 
-| Feature | Range | What it captures |
-| --- | --- | --- |
-| `action_code` | 1-6 (categorical action types) | What the user did |
-| `processing_time_ms` | 0-3000 | How fast they did it — the velocity signal that bots betray |
+| Feature              | Range                          | What it captures                                            |
+| -------------------- | ------------------------------ | ----------------------------------------------------------- |
+| `action_code`        | 1-6 (categorical action types) | What the user did                                           |
+| `processing_time_ms` | 0-3000                         | How fast they did it — the velocity signal that bots betray |
 
 Two features, normalized to the same scale. That smallness is a feature, not a
 limitation of effort: with StandardScaler applied, a two-dimensional space is
@@ -146,7 +146,7 @@ runs on flagged events.
 
 ### Why Isolation Forest
 
-Isolation Forest detects anomalies by *isolation*: it repeatedly splits the
+Isolation Forest detects anomalies by _isolation_: it repeatedly splits the
 feature space at random, and points that are truly anomalous get cut off from
 the rest in far fewer splits than normal points do. That gives it three
 properties that matter here — it needs no labeled fraud examples, it trains on
@@ -159,14 +159,14 @@ sit inside a live stream rather than behind it.
 
 The diagram above shows the full data flow. The components in play:
 
-| Component | Role |
-| --- | --- |
-| Clickstream producer | Generates 1,000+ simulated user events per second |
+| Component                 | Role                                                                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Clickstream producer      | Generates 1,000+ simulated user events per second                                                                                       |
 | Apache Kafka (KRaft mode) | The streaming backbone carrying every event — Kafka's built-in Raft quorum replaces Zookeeper, so there is one fewer moving part to run |
-| ML scoring service | StandardScaler normalization plus Isolation Forest anomaly scoring in real time |
-| Autonomous LLM agent | LangChain-based investigator invoked on flagged anomalies |
-| FastAPI + WebSockets | Serves the dark-themed SOC dashboard and pushes forensic reports live |
-| Docker Compose | One command to start the whole stack |
+| ML scoring service        | StandardScaler normalization plus Isolation Forest anomaly scoring in real time                                                         |
+| Autonomous LLM agent      | LangChain-based investigator invoked on flagged anomalies                                                                               |
+| FastAPI + WebSockets      | Serves the dark-themed SOC dashboard and pushes forensic reports live                                                                   |
+| Docker Compose            | One command to start the whole stack                                                                                                    |
 
 The lifecycle of one flagged event, as a sequence:
 
@@ -200,10 +200,10 @@ in a structured format a human operator (or a downstream system) can act on.
 
 The key triage distinction the agent makes:
 
-| Signal | Classification | Threat | Reasoning |
-| --- | --- | --- | --- |
-| Sub-10ms processing times on rapid sequential actions | Bot | High | Impossible for a human — no one clicks five times in 50ms |
-| Long processing times (e.g., 2,500ms) | Slow Human | Low | The raw model flags it; the agent recognizes plausible human hesitation |
+| Signal                                                | Classification | Threat | Reasoning                                                               |
+| ----------------------------------------------------- | -------------- | ------ | ----------------------------------------------------------------------- |
+| Sub-10ms processing times on rapid sequential actions | Bot            | High   | Impossible for a human — no one clicks five times in 50ms               |
+| Long processing times (e.g., 2,500ms)                 | Slow Human     | Low    | The raw model flags it; the agent recognizes plausible human hesitation |
 
 Abridged and illustrative — exact wording varies by event and run:
 
@@ -230,21 +230,21 @@ dashboard.
 
 ## Performance Envelope
 
-| Metric | Value | Notes |
-| --- | --- | --- |
-| Simulated throughput | 1,000+ events/sec | Synthetic clickstream from the bundled producer |
-| Detection latency | Milliseconds per event | The scoring path — no LLM involved |
-| Warm-up | ~200 events, about 2-3 minutes | Baseline training window before scoring goes live |
-| Investigation latency | Typically sub-second | Groq's Llama 3.1 8B Instant; illustrative |
+| Metric                | Value                          | Notes                                             |
+| --------------------- | ------------------------------ | ------------------------------------------------- |
+| Simulated throughput  | 1,000+ events/sec              | Synthetic clickstream from the bundled producer   |
+| Detection latency     | Milliseconds per event         | The scoring path — no LLM involved                |
+| Warm-up               | ~200 events, about 2-3 minutes | Baseline training window before scoring goes live |
+| Investigation latency | Typically sub-second           | Groq's Llama 3.1 8B Instant; illustrative         |
 
 Where the time goes on a single flagged event (illustrative ballparks):
 
-| Stage | Ballpark |
-| --- | --- |
-| Kafka publish and consume | single-digit milliseconds |
-| Scaling plus Isolation Forest scoring | ~1 ms |
-| LLM agent round trip | hundreds of milliseconds |
-| WebSocket push and render | negligible next to the LLM |
+| Stage                                 | Ballpark                   |
+| ------------------------------------- | -------------------------- |
+| Kafka publish and consume             | single-digit milliseconds  |
+| Scaling plus Isolation Forest scoring | ~1 ms                      |
+| LLM agent round trip                  | hundreds of milliseconds   |
+| WebSocket push and render             | negligible next to the LLM |
 
 The shape of that budget is the design: the statistical path stays in
 milliseconds for every event, and the one expensive stage — the LLM — runs
@@ -252,14 +252,14 @@ only on the flagged minority.
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Streaming broker | Apache Kafka (KRaft mode, no Zookeeper) |
-| Machine learning | scikit-learn (Isolation Forest, StandardScaler) |
-| AI agent framework | LangChain (tool calling, JSON parsing) |
-| LLM provider | Groq (Llama 3.1 8B Instant) |
-| Backend / API | FastAPI with WebSockets |
-| Containerization | Docker and Docker Compose |
+| Layer              | Technology                                      |
+| ------------------ | ----------------------------------------------- |
+| Streaming broker   | Apache Kafka (KRaft mode, no Zookeeper)         |
+| Machine learning   | scikit-learn (Isolation Forest, StandardScaler) |
+| AI agent framework | LangChain (tool calling, JSON parsing)          |
+| LLM provider       | Groq (Llama 3.1 8B Instant)                     |
+| Backend / API      | FastAPI with WebSockets                         |
+| Containerization   | Docker and Docker Compose                       |
 
 The agent talks to the LLM through the standard OpenAI-compatible interface,
 so the provider is swappable — any OpenAI-compatible endpoint works, though
@@ -295,11 +295,11 @@ them to match your repository's actual layout.
 The main knobs, all driven by environment variables so the same code runs
 locally and inside Docker without edits:
 
-| Variable | Purpose | Typical value |
-| --- | --- | --- |
-| `GROQ_API_KEY` | API key for the LLM investigator | your Groq key |
+| Variable                | Purpose                                   | Typical value                                        |
+| ----------------------- | ----------------------------------------- | ---------------------------------------------------- |
+| `GROQ_API_KEY`          | API key for the LLM investigator          | your Groq key                                        |
 | Kafka bootstrap address | Broker location, resolved per environment | `kafka:9092` inside Docker, `localhost:9092` locally |
-| API port | FastAPI server and dashboard | `8000` |
+| API port                | FastAPI server and dashboard              | `8000`                                               |
 
 To swap the LLM provider, point the OpenAI-compatible base URL and key at any
 other endpoint — no code changes required.
@@ -381,14 +381,14 @@ think. That separation is the entire reason the investigator exists.
 
 ### Verifying Each Stage of the Pipeline
 
-| You want to see... | Do this |
-| --- | --- |
-| All services healthy | `docker ps` — every container `Up` (Kafka shows healthy) |
-| Events flowing | `docker-compose logs -f` and watch the producer lines |
-| Baseline training | Detector logs during the first ~200 events |
-| Live scoring and flags | Detector log lines carrying anomaly scores |
-| Agent investigations | Investigator lines with classification and threat level |
-| The final product | Open `http://localhost:8000` |
+| You want to see...     | Do this                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| All services healthy   | `docker ps` — every container `Up` (Kafka shows healthy) |
+| Events flowing         | `docker-compose logs -f` and watch the producer lines    |
+| Baseline training      | Detector logs during the first ~200 events               |
+| Live scoring and flags | Detector log lines carrying anomaly scores               |
+| Agent investigations   | Investigator lines with classification and threat level  |
+| The final product      | Open `http://localhost:8000`                             |
 
 ## Design Decisions
 
@@ -404,7 +404,7 @@ stream can grow tenfold without the LLM bill following it.
 
 **Isolation Forest for the scoring path.** Anomalies isolate in fewer random
 splits than normal points, so scoring a single event is fast and needs no
-labels — properties that let the model sit *inside* the stream rather than
+labels — properties that let the model sit _inside_ the stream rather than
 behind it.
 
 **KRaft for operational simplicity.** Kafka's built-in Raft quorum removes the
@@ -484,7 +484,6 @@ This is a demonstration of the pattern, and it is honest about being one:
 Pull requests are welcome. If you change the detector, the feature space, or
 the agent's triage logic, include before-and-after examples of the forensic
 reports so reviewers can see the effect on classification quality.
-
 
 <div align="center">
 
