@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="asset/logo.png" alt="logo" width="270">
+<img src="asset/logo.svg" alt="logo" width="270">
 
 > An event driven streaming pipeline that scores live user behavior
 > and dispatches an llm investigator when something looks wrong.
