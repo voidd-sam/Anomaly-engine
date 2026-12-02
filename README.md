@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <img src="asset/anomaly-engine.png" alt="Live SOC dashboard with real-time AI forensic reports" />
+  <img src="asset/banner.svg" alt="Banner" />
 </p>
 
 ## Overview
