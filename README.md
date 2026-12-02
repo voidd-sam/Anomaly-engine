@@ -2,7 +2,7 @@
 
 <img src="asset/anomaly-engine-logo.png" alt="anomaly-engine-banner" width="200">
 
-> An event-driven streaming pipeline that scores live user behavior
+> An event driven streaming pipeline that scores live user behavior
 > and dispatches an llm investigator when something looks wrong.
 
 </div>
