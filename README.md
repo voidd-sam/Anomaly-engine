@@ -2,17 +2,8 @@
 
 <img src="asset/anomaly-engine-logo.png" alt="anomaly-engine-banner" width="200">
 
-> An event-driven streaming pipeline that scores live user behavior in milliseconds —
-> and dispatches an autonomous AI investigator when something looks wrong.
-
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Kafka](https://img.shields.io/badge/Kafka-KRaft_mode-231F20?logo=apachekafka&logoColor=white)
-![ML](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
-![Agent](https://img.shields.io/badge/agent-LangChain-1C3C3C?logo=langchain&logoColor=white)
-![LLM](https://img.shields.io/badge/LLM-Groq_Llama_3.1-F55036?logo=groq&logoColor=white)
-![FastAPI](https://img.shields.io/badge/API-FastAPI_WebSockets-009688?logo=fastapi&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Throughput](https://img.shields.io/badge/Throughput-1%2C000%2B_events%2Fsec-2EA44F)
+> An event-driven streaming pipeline that scores live user behavior
+> and dispatches an llm investigator when something looks wrong.
 
 </div>
 
