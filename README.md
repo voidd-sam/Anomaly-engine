@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <img src="asset/banner.svg" alt="Banner" />
+  <img src="assets/anomaly-banner.png" alt="Banner" />
 </p>
 
 ## Overview
